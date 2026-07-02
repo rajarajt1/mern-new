@@ -1,0 +1,172 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — MERN Path
+   Two selected themes (dark is default). Module accent palettes are
+   CVD-validated per mode: dark steps on #121826, light steps on #ffffff.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* type */
+  --font-ui: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* geometry */
+  --sidebar-w: 296px;
+  --content-max: 872px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 22px;
+
+  /* motion */
+  --ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --speed: 180ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0a0e15;
+  --bg-glow-a: rgba(38, 168, 130, 0.13);
+  --bg-glow-b: rgba(42, 138, 188, 0.11);
+  --surface: #121826;
+  --surface-2: #171f31;
+  --surface-3: #1d2740;
+  --overlay: rgba(6, 9, 15, 0.72);
+
+  --border: rgba(151, 168, 199, 0.14);
+  --border-strong: rgba(151, 168, 199, 0.26);
+
+  --ink: #edf1f8;
+  --ink-2: #a6b1c4;
+  --ink-3: #75819a;
+  --ink-faint: #566178;
+
+  --accent: #36d3a3;
+  --accent-strong: #57e5b9;
+  --accent-ink: #051710;
+  --accent-soft: rgba(54, 211, 163, 0.13);
+  --accent-border: rgba(54, 211, 163, 0.35);
+  --link: #4cd9ae;
+
+  --brand-grad: linear-gradient(96deg, #40dfa8 0%, #38cbe0 55%, #4d9ffb 100%);
+  --brand-grad-soft: linear-gradient(96deg, rgba(64, 223, 168, 0.16), rgba(56, 203, 224, 0.14) 55%, rgba(77, 159, 251, 0.16));
+
+  --good: #3fbf6f;
+  --good-soft: rgba(63, 191, 111, 0.14);
+  --warn: #d9a13c;
+  --warn-soft: rgba(217, 161, 60, 0.13);
+  --danger: #e06a6a;
+  --danger-soft: rgba(224, 106, 106, 0.13);
+  --info: #5aa7e8;
+  --info-soft: rgba(90, 167, 232, 0.12);
+
+  /* module identity palette — validated dark steps (surface #121826) */
+  --m1: #b78727;
+  --m2: #278f4d;
+  --m3: #da7233;
+  --m4: #00926a;
+  --m5: #2ea0bd;
+  --m6: #8b7ff0;
+  --m7: #d95f9f;
+  --m8: #4a8fe8;
+  /* brighter companions for icon strokes / small glows (decorative only) */
+  --m1-vivid: #e8b445;
+  --m2-vivid: #4cc273;
+  --m3-vivid: #f79556;
+  --m4-vivid: #17c795;
+  --m5-vivid: #4fc9e8;
+  --m6-vivid: #a89dff;
+  --m7-vivid: #f483bf;
+  --m8-vivid: #6fabff;
+
+  --code-bg: #0d1220;
+  --code-border: rgba(151, 168, 199, 0.13);
+  --code-ink: #dbe4f2;
+  --tok-comment: #64748f;
+  --tok-keyword: #c792ea;
+  --tok-string: #8fd9a8;
+  --tok-number: #f0b26b;
+  --tok-func: #6fb9f2;
+  --tok-tag: #f28fad;
+  --tok-attr: #e5c07b;
+  --tok-punct: #8896ad;
+  --tok-builtin: #56cfe1;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 28px -12px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 24px 64px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(151, 168, 199, 0.12);
+  --header-veil: rgba(10, 14, 21, 0.78);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f4f6fa;
+  --bg-glow-a: rgba(16, 157, 115, 0.09);
+  --bg-glow-b: rgba(37, 116, 186, 0.08);
+  --surface: #ffffff;
+  --surface-2: #f2f5f9;
+  --surface-3: #e9eef5;
+  --overlay: rgba(24, 32, 46, 0.4);
+
+  --border: rgba(18, 30, 51, 0.12);
+  --border-strong: rgba(18, 30, 51, 0.22);
+
+  --ink: #101828;
+  --ink-2: #43506a;
+  --ink-3: #64708c;
+  --ink-faint: #8a94ac;
+
+  --accent: #0b8a66;
+  --accent-strong: #086f52;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(11, 138, 102, 0.1);
+  --accent-border: rgba(11, 138, 102, 0.32);
+  --link: #0b7d5d;
+
+  --brand-grad: linear-gradient(96deg, #0a9268 0%, #0c7fa3 55%, #2465c8 100%);
+  --brand-grad-soft: linear-gradient(96deg, rgba(10, 146, 104, 0.1), rgba(12, 127, 163, 0.09) 55%, rgba(36, 101, 200, 0.1));
+
+  --good: #17833f;
+  --good-soft: rgba(23, 131, 63, 0.1);
+  --warn: #935c10;
+  --warn-soft: rgba(178, 124, 32, 0.12);
+  --danger: #bb3d3d;
+  --danger-soft: rgba(187, 61, 61, 0.09);
+  --info: #2470c8;
+  --info-soft: rgba(36, 112, 200, 0.09);
+
+  /* module identity palette — validated light steps (surface #ffffff) */
+  --m1: #8f6a10;
+  --m2: #1b7a3d;
+  --m3: #c05a1d;
+  --m4: #007a55;
+  --m5: #0787ab;
+  --m6: #6a5ce0;
+  --m7: #c23a80;
+  --m8: #2470d0;
+  --m1-vivid: #8f6a10;
+  --m2-vivid: #1b7a3d;
+  --m3-vivid: #c05a1d;
+  --m4-vivid: #007a55;
+  --m5-vivid: #0787ab;
+  --m6-vivid: #6a5ce0;
+  --m7-vivid: #c23a80;
+  --m8-vivid: #2470d0;
+
+  --code-bg: #0f1524;
+  --code-border: rgba(18, 30, 51, 0.16);
+  --code-ink: #dbe4f2;
+  --tok-comment: #64748f;
+  --tok-keyword: #c792ea;
+  --tok-string: #8fd9a8;
+  --tok-number: #f0b26b;
+  --tok-func: #6fb9f2;
+  --tok-tag: #f28fad;
+  --tok-attr: #e5c07b;
+  --tok-punct: #8896ad;
+  --tok-builtin: #56cfe1;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 8px 24px -12px rgba(16, 24, 40, 0.12);
+  --shadow-pop: 0 24px 64px -16px rgba(16, 24, 40, 0.28), 0 0 0 1px rgba(18, 30, 51, 0.08);
+  --header-veil: rgba(244, 246, 250, 0.82);
+}
